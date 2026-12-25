@@ -1,135 +1,102 @@
-
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>圣诞快乐</title>
-<style>
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: radial-gradient(#174b3c, #061b20);
-  color: white;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  font-family: sans-serif;
-}
-h1 {
-  color: #ffe6a0;
-  text-shadow: 0 0 15px gold;
-}
-.tree {
-  position: relative;
-  width: 300px;
-  height: 350px;
-}
-.layer {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 0;
-  height: 0;
-  border-left: 100px solid transparent;
-  border-right: 100px solid transparent;
-  border-bottom: 140px solid #087b45;
-}
-.one {top: 20px; border-left-width: 65px; border-right-width: 65px;}
-.two {top: 100px; border-bottom-color: #08713e;}
-.three {top: 190px; border-left-width: 140px; border-right-width: 140px; border-bottom-width: 160px; border-bottom-color: #075b35;}
-.trunk {
-  position: absolute;
-  left: 125px;
-  bottom: -15px;
-  width: 50px;
-  height: 65px;
-  background: #87502b;
-}
-.star {
-  position: absolute;
-  top: -15px;
-  left: 130px;
-  font-size: 40px;
-  color: gold;
-  animation: twinkle 1s infinite alternate;
-}
-@keyframes twinkle {
-  to {transform: scale(1.3); text-shadow: 0 0 25px gold;}
-}
-.ball {
-  position: absolute;
-  font-size: 22px;
-  z-index: 3;
-}
-.light {
-  position: absolute;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  animation: blink 1s infinite alternate;
-  z-index: 4;
-}
-@keyframes blink {
-  to {opacity: .3; box-shadow: 0 0 18px currentColor;}
-}
-.gifts {font-size: 40px; margin-top: 20px;}
-.message {color: #ffe6a0; margin-top: 20px; letter-spacing: 3px;}
-.snow {
-  position: fixed;
-  top: -20px;
-  color: white;
-  animation: fall linear infinite;
-  pointer-events: none;
-}
-@keyframes fall {
-  to {transform: translateY(110vh) rotate(360deg);}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我们的圣诞夜</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      color: #fff3d5;
+      background:
+        radial-gradient(ellipse at 50% 25%, #263b65 0%, #111b36 48%, #070d1c 100%);
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .page {
+      width: min(100%, 560px);
+      text-align: center;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(26px, 7vw, 38px);
+      letter-spacing: 5px;
+      color: #ffe5a2;
+      text-shadow: 0 0 18px rgba(255, 197, 91, .55);
+    }
+    .subtitle {
+      margin: 0 0 18px;
+      color: #d8e3f8;
+      font-size: 11px;
+      letter-spacing: 4px;
+    }
+    .picture {
+      overflow: hidden;
+      border: 2px solid rgba(255, 220, 153, .75);
+      border-radius: 18px;
+      box-shadow: 0 18px 55px rgba(0,0,0,.55), 0 0 28px rgba(255,190,90,.2);
+      background: #17233e;
+    }
+    .picture img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .message {
+      margin: 18px 0 0;
+      font-size: clamp(16px, 4vw, 20px);
+      line-height: 1.8;
+      letter-spacing: 2px;
+      color: #ffe8bd;
+      text-shadow: 0 0 12px rgba(255,190,90,.4);
+    }
+    .footer {
+      margin-top: 8px;
+      color: #b9c9e5;
+      font-size: 11px;
+      letter-spacing: 3px;
+    }
+    .snow {
+      position: fixed;
+      top: -12px;
+      z-index: -1;
+      color: white;
+      opacity: .75;
+      pointer-events: none;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      to { transform: translate3d(35px, 110vh, 0) rotate(360deg); }
+    }
+  </style>
 </head>
 <body>
-<h1>MERRY CHRISTMAS</h1>
-<div class="tree">
-  <div class="star">★</div>
-  <div class="layer one"></div>
-  <div class="layer two"></div>
-  <div class="layer three"></div>
-  <div class="trunk"></div>
-  <div class="ball" style="top:100px;left:130px">🔴</div>
-  <div class="ball" style="top:160px;left:65px">⭐</div>
-  <div class="ball" style="top:180px;left:190px">🔵</div>
-  <div class="ball" style="top:250px;left:105px">🟡</div>
-  <div class="ball" style="top:280px;left:200px">🔴</div>
-</div>
-<div class="gifts">🎁 🎀 🎁</div>
-<div class="message">愿你平安喜乐 · 圣诞快乐</div>
+  <main class="page">
+    <h1>我们的圣诞夜</h1>
+    <p class="subtitle">A CHRISTMAS NIGHT TO REMEMBER</p>
+    <div class="picture">
+      <img src="christmas-scene.png" alt="长发女生和短发女生抱着虎斑猫，站在装饰华丽的圣诞树前">
+    </div>
+    <p class="message">愿我们一直相爱，永远在一起</p>
+    <p class="footer">TOGETHER IS A BEAUTIFUL PLACE TO BE</p>
+  </main>
 
-<script>
-const colors = ['#ff3333','#ffff44','#44ddff','#ff77dd'];
-const tree = document.querySelector('.tree');
-
-for(let i=0;i<30;i++){
-  const light=document.createElement('div');
-  light.className='light';
-  light.style.left=(35+Math.random()*230)+'px';
-  light.style.top=(50+Math.random()*300)+'px';
-  light.style.background=colors[i%4];
-  light.style.color=colors[i%4];
-  light.style.animationDelay=Math.random()*2+'s';
-  tree.appendChild(light);
-}
-
-for(let i=0;i<50;i++){
-  const snow=document.createElement('div');
-  snow.className='snow';
-  snow.textContent='❄';
-  snow.style.left=Math.random()*100+'vw';
-  snow.style.animationDuration=(4+Math.random()*7)+'s';
-  snow.style.animationDelay=Math.random()*5+'s';
-  document.body.appendChild(snow);
-}
-</script>
+  <script>
+    // 飘雪效果
+    for (let i = 0; i < 45; i++) {
+      const flake = document.createElement("span");
+      flake.className = "snow";
+      flake.textContent = Math.random() > 0.5 ? "❄" : "·";
+      flake.style.left = Math.random() * 100 + "vw";
+      flake.style.fontSize = (8 + Math.random() * 13) + "px";
+      flake.style.animationDuration = (6 + Math.random() * 9) + "s";
+      flake.style.animationDelay = (-Math.random() * 12) + "s";
+      document.body.appendChild(flake);
+    }
+  </script>
 </body>
 </html>
